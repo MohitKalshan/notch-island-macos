@@ -1,0 +1,65 @@
+name: NotchIsland
+options:
+  xcodeVersion: "27.3"
+  bundleIdPrefix: com.mohitkalshan
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  NotchIsland:
+    type: application
+    platform: macOS
+    sources:
+      - path: NotchIsland
+        excludes:
+          - "Resources/claude-statusline.sh"
+      - path: NotchIsland/Resources/claude-statusline.sh
+        buildPhase: resources
+      # Now playing: mediaremote-adapter (scripts/build-mediaremote-adapter.sh)
+      - path: Vendor/MediaRemoteAdapter/mediaremote-adapter.pl
+        buildPhase: resources
+      - path: Vendor/MediaRemoteAdapter/MediaRemoteAdapter-LICENSE.txt
+        buildPhase: resources
+    dependencies:
+      # Embedded and signed, but not linked: the Perl script loads it.
+      - framework: Vendor/MediaRemoteAdapter/MediaRemoteAdapter.framework
+        embed: true
+        link: false
+    info:
+      path: NotchIsland/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Notch Island
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.utilities
+        NSHumanReadableCopyright: "© 2026 Mohit Kalshan"
+        NSLocationUsageDescription: "Notch Island uses your approximate location to show the weather where you are."
+        NSAppleEventsUsageDescription: "Notch Island reads the current song from Music or Spotify to show it at the notch, and sends play, pause and skip when you tap the controls."
+    entitlements:
+      path: NotchIsland/Resources/NotchIsland.entitlements
+      properties:
+        # Hardened runtime blocks Apple Events without this (AppleScript fallback).
+        com.apple.security.automation.apple-events: true
+        # Hardened runtime blocks Location Services without this.
+        com.apple.security.personal-information.location: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mohitkalshan.NotchIsland
+        PRODUCT_NAME: Notch Island
+        PRODUCT_MODULE_NAME: NotchIsland
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_STYLE: Automatic
+    scheme:
+      testTargets:
+        - NotchIslandTests
+  NotchIslandTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: NotchIslandTests
+    dependencies:
+      - target: NotchIsland
