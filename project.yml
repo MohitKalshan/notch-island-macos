@@ -51,6 +51,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.mohitkalshan.NotchIsland
         PRODUCT_NAME: Notch Island
         PRODUCT_MODULE_NAME: NotchIsland
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ENABLE_HARDENED_RUNTIME: YES
         CODE_SIGN_STYLE: Automatic
     scheme:
